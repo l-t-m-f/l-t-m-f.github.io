@@ -504,8 +504,14 @@ using a designated webkit scrollbar. */
     position: absolute;
     top: var(--y, 50%);
     width: var(--size, 90px);
-    animation: swim var(--dur, 34s) linear var(--delay, 0s) infinite alternate;
     will-change: transform;
+
+    animation-name: swim;
+    animation-duration: var(--dur, 34s);
+    animation-timing-function: linear;
+    animation-delay: var(--delay, 0s);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
 }
 
 /* base fish: flip a half-cycle earlier so the art faces its travel direction */
@@ -516,7 +522,7 @@ using a designated webkit scrollbar. */
 
 /* reverse fish: travel right → left, and stay exactly 180° opposite the base */
 .fish.fish_reverse {
-    animation: swim var(--dur, 34s) linear var(--delay, 0s) infinite alternate-reverse;
+    animation-direction: alternate-reverse;
 }
 
 .fish.fish_reverse .fish__flip {
